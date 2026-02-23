@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering English: Do Básico ao Intermediário</title>
+    <style>
+
+        .dictionary-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .alphabet-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        .letter-btn {
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .letter-section {
+            border-top: 2px solid #e2e8f0;
+            margin-top: 40px;
+            padding-top: 20px;
+        }
+        .letter-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .vocab-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .grammar-rule {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            border-top: 5px solid var(--primary);
+        }
+        .formula {
+            background: #f1f5f9;
+            padding: 8px;
+            display: block;
+            margin: 10px 0;
+            font-family: monospace;
+            color: #e11d48;
+            border-radius: 4px;
+        }
+        .example-list {
+            font-size: 0.9rem;
+            color: #475569;
+            list-style-type: "👉 ";
+        }
+
+        .mindset-box {
+        background: linear-gradient(135deg, #fff4e6 0%, #ffedda 100%);
+        border-left: 6px solid #f59e0b;
+        padding: 25px;
+        margin: 40px 0;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.1);
+    }
+
+    .mindset-box h3 {
+        color: #b45309;
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .mindset-box p {
+        color: #92400e;
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .mindset-box ul {
+        margin-bottom: 0;
+    }
+
+    .highlight-text {
+        font-weight: bold;
+        text-decoration: underline;
+    }
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --accent: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Sidebar Navegação */
+        nav {
+            width: 250px;
+            height: 100vh;
+            background: var(--primary);
+            color: white;
+            position: fixed;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        nav h2 { font-size: 1.2rem; border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+
+        nav ul { list-style: none; padding: 0; }
+        nav ul li { margin: 15px 0; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* Conteúdo Principal */
+        main {
+            margin-left: 280px;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        .header-ebook {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        /* Tabela de Vocabulário */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .vocab-item {
+            background: #f1f5f9;
+            padding: 10px;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .en { font-weight: bold; color: var(--secondary); }
+        .pt { color: #64748b; font-style: italic; }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            nav { width: 100%; height: auto; position: relative; }
+            main { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>Ebook English</h2>
+    <ul>
+        <li><a href="#intro">Introdução</a></li>
+        <li><a href="#basico">Nível Básico (A1-A2)</a></li>
+        <li><a href="#gramatica">Gramática Essencial</a></li>
+        <li><a href="#intermediario">Nível Intermediário (B1-B2)</a></li>
+        <li><a href="#vocabulario">Super Dicionário (7000+)</a></li>
+    </ul>
+</nav>
+
+<main>
+    <header class="header-ebook">
+        <h1>Learning English</h1>
+        <p>A jornada completa do zero à fluência intermediária</p>
+    </header>
+
+    <section id="intro" class="section-card">
+        <h2>Bem-vindo à sua Jornada</h2>
+        <p>Este ebook foi desenhado para ser seu guia prático. O segredo da fluência não é apenas decorar regras, mas a <strong>exposição constante</strong> ao vocabulário.</p>
+    </section>
+
+    <section id="basico" class="section-card">
+    <h2 style="color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px;">
+        1. O Alicerce: Nível Básico (A1-A2)
+    </h2>
+
+    <div class="mindset-box">
+    <h3>💡 Golden Rule: Pare de Traduzir, Comece a Processar</h3>
+    <p>
+        O maior erro de um estudante é tentar ser um "tradutor em tempo real". Quando você traduz do português, você fica preso à gramática da sua língua materna. Para atingir a fluência, você precisa <strong>absorver o vocabulário por contexto</strong>.
+    </p>
+    <p>
+        <span class="highlight-text">Pense em Inglês:</span> Se você vê uma "Cadeira", não pense na palavra "Cadeira" para depois traduzir para "Chair". Olhe para o objeto e associe a imagem diretamente ao som <strong>/tʃeə(r)/</strong>. 
+    </p>
+    <ul>
+        <li><strong>Analise o padrão:</strong> Em vez de perguntar "por que é assim?", aceite o padrão como um nativo aceita.</li>
+        <li><strong>Crie cenários:</strong> Imagine situações onde você usaria a palavra nova antes mesmo de anotá-la.</li>
+        <li><strong>Consumo Passivo:</strong> Mantenha o inglês ao seu redor até que o som se torne natural, não estranho.</li>
+    </ul>
+</div>
+    
+    <p>Nesta fase, o foco é a <strong>comunicação imediata</strong>. Você aprenderá a identificar objetos, pessoas e ações do dia a dia.</p>
+
+    <h3>Cumprimentos e Interação Social</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Good morning</span> <span class="pt">Bom dia</span></div>
+        <div class="vocab-item"><span class="en">Good afternoon</span> <span class="pt">Boa tarde</span></div>
+        <div class="vocab-item"><span class="en">Good evening</span> <span class="pt">Boa noite (chegada)</span></div>
+        <div class="vocab-item"><span class="en">Good night</span> <span class="pt">Boa noite (despedida)</span></div>
+        <div class="vocab-item"><span class="en">How's it going?</span> <span class="pt">Como vão as coisas?</span></div>
+        <div class="vocab-item"><span class="en">See you later</span> <span class="pt">Até logo</span></div>
+        <div class="vocab-item"><span class="en">Please / Thank you</span> <span class="pt">Por favor / Obrigado</span></div>
+        <div class="vocab-item"><span class="en">You're welcome</span> <span class="pt">De nada</span></div>
+    </div>
+
+    <h3>Objetos do Quotidiano (A Casa)</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Bed / Pillow</span> <span class="pt">Cama / Almofada</span></div>
+        <div class="vocab-item"><span class="en">Table / Chair</span> <span class="pt">Mesa / Cadeira</span></div>
+        <div class="vocab-item"><span class="en">Fridge</span> <span class="pt">Frigorífico</span></div>
+        <div class="vocab-item"><span class="en">Mirror</span> <span class="pt">Espelho</span></div>
+        <div class="vocab-item"><span class="en">Window / Door</span> <span class="pt">Janela / Porta</span></div>
+        <div class="vocab-item"><span class="en">Keys</span> <span class="pt">Chaves</span></div>
+        <div class="vocab-item"><span class="en">Wallet</span> <span class="pt">Carteira</span></div>
+    </div>
+
+    <h3>Verbos de Ação (Presente Simples)</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">To eat</span> <span class="pt">Comer</span></div>
+        <div class="vocab-item"><span class="en">To drink</span> <span class="pt">Beber</span></div>
+        <div class="vocab-item"><span class="en">To sleep</span> <span class="pt">Dormir</span></div>
+        <div class="vocab-item"><span class="en">To go</span> <span class="pt">Ir</span></div>
+        <div class="vocab-item"><span class="en">To want</span> <span class="pt">Querer</span></div>
+        <div class="vocab-item"><span class="en">To need</span> <span class="pt">Precisar</span></div>
+        <div class="vocab-item"><span class="en">To understand</span> <span class="pt">Entender</span></div>
+        <div class="vocab-item"><span class="en">To learn</span> <span class="pt">Aprender</span></div>
+    </div>
+
+    <h3>Tempo e Datas</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Today / Tomorrow</span> <span class="pt">Hoje / Amanhã</span></div>
+        <div class="vocab-item"><span class="en">Yesterday</span> <span class="pt">Ontem</span></div>
+        <div class="vocab-item"><span class="en">Monday</span> <span class="pt">Segunda-feira</span></div>
+        <div class="vocab-item"><span class="en">Friday</span> <span class="pt">Sexta-feira</span></div>
+        <div class="vocab-item"><span class="en">Weekend</span> <span class="pt">Fim de semana</span></div>
+        <div class="vocab-item"><span class="en">Now</span> <span class="pt">Agora</span></div>
+    </div>
+
+    <h3>Membros da Família</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Father / Mother</span> <span class="pt">Pai / Mãe</span></div>
+        <div class="vocab-item"><span class="en">Brother / Sister</span> <span class="pt">Irmão / Irmã</span></div>
+        <div class="vocab-item"><span class="en">Son / Daughter</span> <span class="pt">Filho / Filha</span></div>
+        <div class="vocab-item"><span class="en">Grandfather</span> <span class="pt">Avô</span></div>
+        <div class="vocab-item"><span class="en">Grandmother</span> <span class="pt">Avó</span></div>
+        <div class="vocab-item"><span class="en">Husband / Wife</span> <span class="pt">Marido / Esposa</span></div>
+        <div class="vocab-item"><span class="en">Boyfriend / Girlfriend</span> <span class="pt">Namorado(a)</span></div>
+    </div>
+
+    <h3>Lugares na Cidade</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Bakery</span> <span class="pt">Padaria</span></div>
+        <div class="vocab-item"><span class="en">Supermarket</span> <span class="pt">Supermercado</span></div>
+        <div class="vocab-item"><span class="en">School / University</span> <span class="pt">Escola / Faculdade</span></div>
+        <div class="vocab-item"><span class="en">Hospital / Pharmacy</span> <span class="pt">Hospital / Farmácia</span></div>
+        <div class="vocab-item"><span class="en">Park</span> <span class="pt">Parque</span></div>
+        <div class="vocab-item"><span class="en">Street / Avenue</span> <span class="pt">Rua / Avenida</span></div>
+        <div class="vocab-item"><span class="en">Bus station</span> <span class="pt">Rodoviária / Ponto</span></div>
+        <div class="vocab-item"><span class="en">Airport</span> <span class="pt">Aeroporto</span></div>
+        <div class="vocab-item"><span class="en">Church</span> <span class="pt">Igreja</span></div>
+    </div>
+
+    <h3>Como você se sente? (Adjetivos)</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Sad</span> <span class="pt">Triste</span></div>
+        <div class="vocab-item"><span class="en">Angry</span> <span class="pt">Bravo / Irritado</span></div>
+        <div class="vocab-item"><span class="en">Tired</span> <span class="pt">Cansado</span></div>
+        <div class="vocab-item"><span class="en">Hungry</span> <span class="pt">Com fome</span></div>
+        <div class="vocab-item"><span class="en">Thirsty</span> <span class="pt">Com sede</span></div>
+        <div class="vocab-item"><span class="en">Sick</span> <span class="pt">Doente</span></div>
+        <div class="vocab-item"><span class="en">Sleepy</span> <span class="pt">Com sono</span></div>
+        <div class="vocab-item"><span class="en">Bored</span> <span class="pt">Entediado</span></div>
+        <div class="vocab-item"><span class="en">Surprised</span> <span class="pt">Surpreso</span></div>
+    </div>
+
+    <div style="margin-top: 20px; border-left: 5px solid var(--accent); padding-left: 15px; font-style: italic; color: #475569;">
+        "I am tired but I am happy" (Eu estou cansado, mas estou feliz). 
+        <br>Note como os adjetivos ajudam a dar cor às suas frases!
+    </div>
+
+    <div style="margin-top: 20px; background: #e0f2fe; padding: 15px; border-radius: 8px;">
+        <strong>Dica de Estudo:</strong> Tente criar frases simples unindo um substantivo e um verbo. 
+        Exemplo: <em>"I need the keys"</em> (Eu preciso das chaves).
+    </div>
+</section>
+        <h3>B) Sentimentos e Emoções</h3>
+        <div class="vocab-grid">
+            <div class="vocab-item"><span class="en">Happy</span> <span class="pt">Feliz</span></div>
+            <div class="vocab-item"><span class="en">Overwhelmed</span> <span class="pt">Sobrecarregado</span></div>
+            <div class="vocab-item"><span class="en">Anxious</span> <span class="pt">Ansioso</span></div>
+            <div class="vocab-item"><span class="en">Grateful</span> <span class="pt">Grato</span></div>
+        </div>
+        <h3>Expandindo Expressões de Sentimento</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Excited</span> <span class="pt">Animado / Empolgado</span></div>
+        <div class="vocab-item"><span class="en">Proud</span> <span class="pt">Orgulhoso</span></div>
+        <div class="vocab-item"><span class="en">Calm / Peaceful</span> <span class="pt">Calmo / Tranquilo</span></div>
+        <div class="vocab-item"><span class="en">Confident</span> <span class="pt">Confiante</span></div>
+        <div class="vocab-item"><span class="en">Cheerful</span> <span class="pt">Alegre / Bem-humorado</span></div>
+        <div class="vocab-item"><span class="en">Relieved</span> <span class="pt">Aliviado</span></div>
+        <div class="vocab-item"><span class="en">Inspired</span> <span class="pt">Inspirado</span></div>
+
+        <div class="vocab-item"><span class="en">Confused</span> <span class="pt">Confuso</span></div>
+        <div class="vocab-item"><span class="en">Lonely</span> <span class="pt">Solitário</span></div>
+        <div class="vocab-item"><span class="en">Nervous</span> <span class="pt">Nervoso / Ansioso</span></div>
+        <div class="vocab-item"><span class="en">Scared / Afraid</span> <span class="pt">Assustado / Com medo</span></div>
+        <div class="vocab-item"><span class="en">Ashamed</span> <span class="pt">Envergonhado</span></div>
+        <div class="vocab-item"><span class="en">Guilty</span> <span class="pt">Culpado</span></div>
+        <div class="vocab-item"><span class="en">Worried</span> <span class="pt">Preocupado</span></div>
+        <div class="vocab-item"><span class="en">Jealous</span> <span class="pt">Ciumado / Com inveja</span></div>
+        <div class="vocab-item"><span class="en">Upset</span> <span class="pt">Chateado / Aborrecido</span></div>
+        <div class="vocab-item"><span class="en">Shy</span> <span class="pt">Tímido</span></div>
+        <div class="vocab-item"><span class="en">Disappointed</span> <span class="pt">Decepcionado</span></div>
+        <div class="vocab-item"><span class="en">Grateful / Thankful</span> <span class="pt">Grato</span></div>
+        <div class="vocab-item"><span class="en">Exhausted</span> <span class="pt">Exausto / Esgotado</span></div>
+    </div>
+
+    <div style="margin-top: 15px; padding: 10px; background-color: #fff7ed; border-radius: 5px; border: 1px solid #ffedd5;">
+        <strong>Nota Cultural:</strong> Em inglês, usamos muito o verbo <em>"To feel"</em> (sentir). 
+        <br>Exemplo: <strong>"I feel relieved after the test"</strong> (Eu me sinto aliviado depois da prova).
+    </div>
+    </section>
+
+    <section id="intermediario" class="section-card">
+        <h2>3. O Próximo Passo (Intermediário)</h2>
+        <p>Agora você aprenderá a expressar opiniões e lidar com situações imprevistas.</p>
+        
+        <h3>Conectores de Ideias</h3>
+        <div class="vocab-grid">
+            <div class="vocab-item"><span class="en">However</span> <span class="pt">Entretanto</span></div>
+            <div class="vocab-item"><span class="en">Moreover</span> <span class="pt">Além disso</span></div>
+            <div class="vocab-item"><span class="en">Therefore</span> <span class="pt">Portanto</span></div>
+        </div>
+        <section id="gramatica" class="section-card">
+    <h2 style="color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px;">
+        ⚙️ Gramática Essencial: O Motor do Idioma
+    </h2>
+    <p>Entender a gramática é entender a lógica por trás da construção das frases. Vamos focar no que você realmente usa.</p>
+
+    <div class="grammar-grid">
+        <div class="grammar-rule">
+            <h3>1. Verbo To Be (Ser/Estar)</h3>
+            <p>O alicerce de tudo. Ele muda conforme a pessoa.</p>
+            <span class="formula">I am | You are | He/She/It is</span>
+            <ul class="example-list">
+                <li>I am hungry (Eu estou com fome)</li>
+                <li>She is a doctor (Ela é médica)</li>
+            </ul>
+        </div>
+
+        <div class="grammar-rule">
+            <h3>2. Present Simple</h3>
+            <p>Para rotinas e verdades universais. Cuidado com He/She/It (+S).</p>
+            <span class="formula">Subject + Verb (s) + Complement</span>
+            <ul class="example-list">
+                <li>I work every day (Eu trabalho todo dia)</li>
+                <li>He drinks coffee (Ele bebe café)</li>
+            </ul>
+        </div>
+
+        <div class="grammar-rule">
+            <h3>3. Past Simple</h3>
+            <p>Para ações que começaram e terminaram no passado.</p>
+            <span class="formula">Subject + Verb(-ed) / Irregular</span>
+            <ul class="example-list">
+                <li>I watched a movie (Eu assisti um filme)</li>
+                <li>I went to Paris (Eu fui para Paris - Irregular)</li>
+            </ul>
+        </div>
+
+        <div class="grammar-rule">
+            <h3>4. Future (Will)</h3>
+            <p>Decisões rápidas ou promessas.</p>
+            <span class="formula">Subject + Will + Verb</span>
+            <ul class="example-list">
+                <li>I will help you (Eu vou te ajudar)</li>
+                <li>It will rain (Vai chover)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px; background: #fdf2f8; padding: 20px; border-radius: 12px; border: 1px dashed #be185d;">
+        <h3>🛡️ Modal Verbs (Os Auxiliares Mágicos)</h3>
+        <p>Eles mudam o "tom" da frase sem precisar de conjugação complexa:</p>
+        <div class="vocab-grid">
+            <div class="vocab-item"><span class="en">CAN</span> <span class="pt">Habilidade/Permissão (Pode)</span></div>
+            <div class="vocab-item"><span class="en">COULD</span> <span class="pt">Passado de Can (Poderia)</span></div>
+            <div class="vocab-item"><span class="en">SHOULD</span> <span class="pt">Conselho (Deveria)</span></div>
+            <div class="vocab-item"><span class="en">MUST</span> <span class="pt">Obrigação (Deve)</span></div>
+            <div class="vocab-item"><span class="en">MAY / MIGHT</span> <span class="pt">Possibilidade (Pode ser que)</span></div>
+        </div>
+    </div>
+
+    <section id="bonus-nativo" class="section-card" style="border: 2px solid #8b5cf6;">
+    <h2 style="color: #8b5cf6; text-align: center;">🎁 BÓNUS: Speak Like a Local</h2>
+    <p style="text-align: center;">Expressões e gírias que os nativos usam o tempo todo, mas que não costumam estar nos manuais tradicionais.</p>
+
+    <div style="margin-top: 25px;">
+        <h3 style="color: #6d28d9; border-left: 4px solid #8b5cf6; padding-left: 10px;">🧠 Idioms (Expressões Idiomáticas)</h3>
+        <div class="vocab-grid">
+            <div class="vocab-item"><span class="en">Piece of cake</span> <span class="pt">Algo muito fácil (Mel na chupeta)</span></div>
+            <div class="vocab-item"><span class="en">Break a leg!</span> <span class="pt">Boa sorte!</span></div>
+            <div class="vocab-item"><span class="en">Under the weather</span> <span class="pt">Sentir-se mal/doente</span></div>
+            <div class="vocab-item"><span class="en">Call it a day</span> <span class="pt">Encerrar o trabalho por hoje</span></div>
+            <div class="vocab-item"><span class="en">Bite the bullet</span> <span class="pt">Encarar uma situação difícil</span></div>
+            <div class="vocab-item"><span class="en">Better late than never</span> <span class="pt">Antes tarde do que nunca</span></div>
+            <div class="vocab-item"><span class="en">The best of both worlds</span> <span class="pt">O melhor dos dois mundos</span></div>
+            <div class="vocab-item"><span class="en">Cut corners</span> <span class="pt">Fazer algo mal feito para poupar tempo</span></div>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px; background: #f5f3ff; padding: 20px; border-radius: 12px;">
+        <h3 style="color: #6d28d9;">🔥 Slang (Gírias)</h3>
+        <div class="vocab-grid">
+            <div class="vocab-item"><span class="en">What's up? (Sup?)</span> <span class="pt">E aí? Como vai?</span></div>
+            <div class="vocab-item"><span class="en">My bad!</span> <span class="pt">Erro meu! / Foi mal!</span></div>
+            <div class="vocab-item"><span class="en">No biggie!</span> <span class="pt">Sem problema! / Nada de mais!</span></div>
+            <div class="vocab-item"><span class="en">I'm down!</span> <span class="pt">Eu topo! / Eu alinho!</span></div>
+            <div class="vocab-item"><span class="en">For real?</span> <span class="pt">A sério? / É verdade?</span></div>
+            <div class="vocab-item"><span class="en">Bummer!</span> <span class="pt">Que chatice! / Que pena!</span></div>
+            <div class="vocab-item"><span class="en">Chill out!</span> <span class="pt">Relaxa! / Calma!</span></div>
+            <div class="vocab-item"><span class="en">Lit!</span> <span class="pt">Muito fixe! / Incrível!</span></div>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <h3 style="color: #6d28d9;">🗣️ Reduções de Fala (O segredo da velocidade)</h3>
+        <p>Os nativos raramente dizem as palavras completas. Aprende estas reduções:</p>
+        <div class="vocab-grid">
+            <div class="vocab-item"><span class="en">Gonna</span> <span class="pt">(Going to) - Vou fazer algo</span></div>
+            <div class="vocab-item"><span class="en">Wanna</span> <span class="pt">(Want to) - Querer</span></div>
+            <div class="vocab-item"><span class="en">Gotta</span> <span class="pt">(Got to) - Tenho que</span></div>
+            <div class="vocab-item"><span class="en">Dunno</span> <span class="pt">(Don't know) - Não sei</span></div>
+            <div class="vocab-item"><span class="en">Lemme</span> <span class="pt">(Let me) - Deixa-me</span></div>
+            <div class="vocab-item"><span class="en">Kindda</span> <span class="pt">(Kind of) - Mais ou menos / Tipo</span></div>
+        </div>
+    </div>
+</section>
+
+</section>
+<section id="intermediario" class="section-card">
+    <h2 style="color: var(--secondary); border-bottom: 2px solid var(--primary); padding-bottom: 10px;">
+        3. O Próximo Passo: Nível Intermediário (B1-B2)
+    </h2>
+    <p>No intermediário, você para de traduzir palavra por palavra e começa a pensar em blocos de significado.</p>
+
+    <h3>Conectores de Discurso (Linking Words)</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Actually</span> <span class="pt">Na verdade</span></div>
+        <div class="vocab-item"><span class="en">Basically</span> <span class="pt">Basicamente</span></div>
+        <div class="vocab-item"><span class="en">However</span> <span class="pt">Entretanto / Porém</span></div>
+        <div class="vocab-item"><span class="en">Therefore</span> <span class="pt">Portanto</span></div>
+        <div class="vocab-item"><span class="en">Nevertheless</span> <span class="pt">Todavia</span></div>
+        <div class="vocab-item"><span class="en">Moreover</span> <span class="pt">Além disso</span></div>
+        <div class="vocab-item"><span class="en">Otherwise</span> <span class="pt">Caso contrário</span></div>
+        <div class="vocab-item"><span class="en">Instead of</span> <span class="pt">Em vez de</span></div>
+        <div class="vocab-item"><span class="en">Although</span> <span class="pt">Embora / Apesar de</span></div>
+        <div class="vocab-item"><span class="en">Despite</span> <span class="pt">Apesar de</span></div>
+        <div class="vocab-item"><span class="en">Furthermore</span> <span class="pt">Ademais</span></div>
+        <div class="vocab-item"><span class="en">In fact</span> <span class="pt">De fato</span></div>
+        <div class="vocab-item"><span class="en">Regarding</span> <span class="pt">Em relação a</span></div>
+        <div class="vocab-item"><span class="en">Meanwhile</span> <span class="pt">Enquanto isso</span></div>
+        <div class="vocab-item"><span class="en">So that</span> <span class="pt">Para que</span></div>
+        <div class="vocab-item"><span class="en">As long as</span> <span class="pt">Contanto que</span></div>
+        <div class="vocab-item"><span class="en">Unless</span> <span class="pt">A menos que</span></div>
+        <div class="vocab-item"><span class="en">Whether</span> <span class="pt">Se (escolha entre dois)</span></div>
+        <div class="vocab-item"><span class="en">Even though</span> <span class="pt">Mesmo que</span></div>
+        <div class="vocab-item"><span class="en">Since</span> <span class="pt">Visto que / Já que</span></div>
+    </div>
+
+    <h3>Trabalho e Vida Profissional (Business English)</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">To achieve</span> <span class="pt">Alcançar / Conquistar</span></div>
+        <div class="vocab-item"><span class="en">To improve</span> <span class="pt">Melhorar</span></div>
+        <div class="vocab-item"><span class="en">To provide</span> <span class="pt">Fornecer / Prover</span></div>
+        <div class="vocab-item"><span class="en">To manage</span> <span class="pt">Gerenciar</span></div>
+        <div class="vocab-item"><span class="en">To schedule</span> <span class="pt">Agendar</span></div>
+        <div class="vocab-item"><span class="en">To postpone</span> <span class="pt">Adiar</span></div>
+        <div class="vocab-item"><span class="en">Feedback</span> <span class="pt">Retorno / Avaliação</span></div>
+        <div class="vocab-item"><span class="en">Deadline</span> <span class="pt">Prazo final</span></div>
+        <div class="vocab-item"><span class="en">Goal / Target</span> <span class="pt">Meta / Alvo</span></div>
+        <div class="vocab-item"><span class="en">To hire</span> <span class="pt">Contratar</span></div>
+        <div class="vocab-item"><span class="en">To fire</span> <span class="pt">Demitir</span></div>
+        <div class="vocab-item"><span class="en">To quit</span> <span class="pt">Pedir demissão</span></div>
+        <div class="vocab-item"><span class="en">Salary / Wage</span> <span class="pt">Salário</span></div>
+        <div class="vocab-item"><span class="en">Workload</span> <span class="pt">Carga de trabalho</span></div>
+        <div class="vocab-item"><span class="en">Skill / Ability</span> <span class="pt">Habilidade</span></div>
+        <div class="vocab-item"><span class="en">Requirement</span> <span class="pt">Requisito</span></div>
+        <div class="vocab-item"><span class="en">Achievement</span> <span class="pt">Conquista</span></div>
+        <div class="vocab-item"><span class="en">Brainstorming</span> <span class="pt">Chuva de ideias</span></div>
+        <div class="vocab-item"><span class="en">Networking</span> <span class="pt">Rede de contatos</span></div>
+        <div class="vocab-item"><span class="en">Overtime</span> <span class="pt">Hora extra</span></div>
+    </div>
+
+    <h3>Phrasal Verbs (O Coração do Intermediário)</h3>
+    
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Give up</span> <span class="pt">Desistir</span></div>
+        <div class="vocab-item"><span class="en">Find out</span> <span class="pt">Descobrir</span></div>
+        <div class="vocab-item"><span class="en">Carry on</span> <span class="pt">Continuar</span></div>
+        <div class="vocab-item"><span class="en">Look for</span> <span class="pt">Procurar</span></div>
+        <div class="vocab-item"><span class="en">Go on</span> <span class="pt">Prosseguir</span></div>
+        <div class="vocab-item"><span class="en">Get along</span> <span class="pt">Dar-se bem (com alguém)</span></div>
+        <div class="vocab-item"><span class="en">Run out of</span> <span class="pt">Ficar sem / Esgotar</span></div>
+        <div class="vocab-item"><span class="en">Look forward to</span> <span class="pt">Ansiar por</span></div>
+        <div class="vocab-item"><span class="en">Make up</span> <span class="pt">Inventar / Reconciliar</span></div>
+        <div class="vocab-item"><span class="en">Break down</span> <span class="pt">Quebrar / Enguiçar</span></div>
+        <div class="vocab-item"><span class="en">Set up</span> <span class="pt">Configurar / Montar</span></div>
+        <div class="vocab-item"><span class="en">Take off</span> <span class="pt">Decolar / Tirar (roupa)</span></div>
+        <div class="vocab-item"><span class="en">Put off</span> <span class="pt">Adiar</span></div>
+        <div class="vocab-item"><span class="en">Call off</span> <span class="pt">Cancelar</span></div>
+        <div class="vocab-item"><span class="en">Bring up</span> <span class="pt">Mencionar / Criar (filhos)</span></div>
+        <div class="vocab-item"><span class="en">Keep up</span> <span class="pt">Manter o ritmo</span></div>
+        <div class="vocab-item"><span class="en">Turn out</span> <span class="pt">Resultar em / Tornar-se</span></div>
+        <div class="vocab-item"><span class="en">Back up</span> <span class="pt">Apoiar / Cópia de segurança</span></div>
+        <div class="vocab-item"><span class="en">Come across</span> <span class="pt">Deparar-se com</span></div>
+        <div class="vocab-item"><span class="en">End up</span> <span class="pt">Acabar sendo / Ir parar</span></div>
+    </div>
+
+    <h3>Nuances: Adjetivos e Advérbios</h3>
+    <div class="vocab-grid">
+        <div class="vocab-item"><span class="en">Thoroughly</span> <span class="pt">Minuciosamente</span></div>
+        <div class="vocab-item"><span class="en">Extremely</span> <span class="pt">Extremamente</span></div>
+        <div class="vocab-item"><span class="en">Hardly</span> <span class="pt">Dificilmente</span></div>
+        <div class="vocab-item"><span class="en">Briefly</span> <span class="pt">Brevemente</span></div>
+        <div class="vocab-item"><span class="en">Willingly</span> <span class="pt">De boa vontade</span></div>
+        <div class="vocab-item"><span class="en">Eager</span> <span class="pt">Ansioso / Entusiasmado</span></div>
+        <div class="vocab-item"><span class="en">Grateful</span> <span class="pt">Grato</span></div>
+        <div class="vocab-item"><span class="en">Reliable</span> <span class="pt">Confiável</span></div>
+        <div class="vocab-item"><span class="en">Stubborn</span> <span class="pt">Teimoso</span></div>
+        <div class="vocab-item"><span class="en">Skillful</span> <span class="pt">Habilidoso</span></div>
+        <div class="vocab-item"><span class="en">Awkward</span> <span class="pt">Estranho / Constrangedor</span></div>
+        <div class="vocab-item"><span class="en">Overwhelming</span> <span class="pt">Esmagador / Intenso</span></div>
+        <div class="vocab-item"><span class="en">Straightforward</span> <span class="pt">Direto / Simples</span></div>
+        <div class="vocab-item"><span class="en">Accurate</span> <span class="pt">Preciso / Exato</span></div>
+        <div class="vocab-item"><span class="en">Bold</span> <span class="pt">Audaz / Negrito</span></div>
+        <div class="vocab-item"><span class="en">Clumsy</span> <span class="pt">Desastrado</span></div>
+        <div class="vocab-item"><span class="en">Vast</span> <span class="pt">Vasto / Imenso</span></div>
+        <div class="vocab-item"><span class="en">Dull</span> <span class="pt">Maçante / Sem brilho</span></div>
+        <div class="vocab-item"><span class="en">Wealthy</span> <span class="pt">Rico / Abastado</span></div>
+        <div class="vocab-item"><span class="en">Cautious</span> <span class="pt">Cauteloso</span></div>
+    </div>
+</section>
+<section id="vocabulario" class="section-card">
+    <div class="dictionary-container">
+        <h2 style="text-align: center; color: var(--secondary);">📚 Super Dicionário A-Z</h2>
+        <p style="text-align: center;">Mais de 7000 palavras para consulta rápida.</p>
+
+        <div class="alphabet-nav">
+            <a href="#letter-a" class="letter-btn">A</a>
+            <a href="#letter-b" class="letter-btn">B</a>
+            <a href="#letter-c" class="letter-btn">C</a>
+            <a href="#letter-d" class="letter-btn">D</a>
+            <a href="#letter-e" class="letter-btn">E</a>
+<a href="#letter-f" class="letter-btn">F</a>
+<a href="#letter-g" class="letter-btn">G</a>
+<a href="#letter-h" class="letter-btn">H</a>
+<a href="#letter-i" class="letter-btn">I</a>
+<a href="#letter-j" class="letter-btn">J</a>
+<a href="#letter-k" class="letter-btn">K</a>
+<a href="#letter-l" class="letter-btn">L</a>
+<a href="#letter-m" class="letter-btn">M</a>
+<a href="#letter-n" class="letter-btn">N</a>
+<a href="#letter-o" class="letter-btn">O</a>
+<a href="#letter-p" class="letter-btn">P</a>
+<a href="#letter-q" class="letter-btn">Q</a>
+<a href="#letter-r" class="letter-btn">R</a>
+<a href="#letter-s" class="letter-btn">S</a>
+<a href="#letter-t" class="letter-btn">T</a>
+            <a href="#letter-u" class="letter-btn">U</a>
+            <a href="#letter-v" class="letter-btn">V</a>
+            <a href="#letter-w" class="letter-btn">W</a>
+            <a href="#letter-xyz" class="letter-btn">XYZ</a>
+
+            </div>
+
+        <div id="letter-a" class="letter-section">
+            <div class="letter-title">A</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Abandon</span> <span class="pt">Abandonar</span></div>
+                <div class="vocab-item"><span class="en">Ability</span> <span class="pt">Habilidade</span></div>
+                <div class="vocab-item"><span class="en">Able</span> <span class="pt">Capaz</span></div>
+                <div class="vocab-item"><span class="en">About</span> <span class="pt">Sobre</span></div>
+                <div class="vocab-item"><span class="en">Above</span> <span class="pt">Acima</span></div>
+                <div class="vocab-item"><span class="en">Abroad</span> <span class="pt">No exterior</span></div>
+                <div class="vocab-item"><span class="en">Absolute</span> <span class="pt">Absoluto</span></div>
+                <div class="vocab-item"><span class="en">Abuse</span> <span class="pt">Abuso</span></div>
+                <div class="vocab-item"><span class="en">Academic</span> <span class="pt">Acadêmico</span></div>
+                <div class="vocab-item"><span class="en">Accept</span> <span class="pt">Aceitar</span></div>
+                <div class="vocab-item"><span class="en">Access</span> <span class="pt">Acesso</span></div>
+                <div class="vocab-item"><span class="en">Accident</span> <span class="pt">Acidente</span></div>
+                <div class="vocab-item"><span class="en">Account</span> <span class="pt">Conta</span></div>
+                <div class="vocab-item"><span class="en">Accurate</span> <span class="pt">Preciso</span></div>
+                <div class="vocab-item"><span class="en">Achieve</span> <span class="pt">Alcançar</span></div>
+                <div class="vocab-item"><span class="en">Acid</span> <span class="pt">Ácido</span></div>
+                <div class="vocab-item"><span class="en">Acknowledge</span> <span class="pt">Reconhecer</span></div>
+                <div class="vocab-item"><span class="en">Acquire</span> <span class="pt">Adquirir</span></div>
+                <div class="vocab-item"><span class="en">Across</span> <span class="pt">Através</span></div>
+                <div class="vocab-item"><span class="en">Act</span> <span class="pt">Agir/Ato</span></div>
+            </div>
+        </div>
+
+        <div id="letter-b" class="letter-section">
+            <div class="letter-title">B</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Background</span> <span class="pt">Contexto/Fundo</span></div>
+                <div class="vocab-item"><span class="en">Balance</span> <span class="pt">Equilíbrio</span></div>
+                <div class="vocab-item"><span class="en">Ban</span> <span class="pt">Banir/Proibir</span></div>
+                <div class="vocab-item"><span class="en">Bar</span> <span class="pt">Barra/Bar</span></div>
+                <div class="vocab-item"><span class="en">Barely</span> <span class="pt">Mal/Apenas</span></div>
+                <div class="vocab-item"><span class="en">Bargain</span> <span class="pt">Pechincha</span></div>
+                <div class="vocab-item"><span class="en">Basic</span> <span class="pt">Básico</span></div>
+                <div class="vocab-item"><span class="en">Basis</span> <span class="pt">Base</span></div>
+                <div class="vocab-item"><span class="en">Battle</span> <span class="pt">Batalha</span></div>
+                <div class="vocab-item"><span class="en">Beach</span> <span class="pt">Praia</span></div>
+                <div class="vocab-item"><span class="en">Beam</span> <span class="pt">Feixe/Raio</span></div>
+                <div class="vocab-item"><span class="en">Bear</span> <span class="pt">Suportar/Urso</span></div>
+                <div class="vocab-item"><span class="en">Beat</span> <span class="pt">Bater/Vencer</span></div>
+                <div class="vocab-item"><span class="en">Beautiful</span> <span class="pt">Bonito</span></div>
+                <div class="vocab-item"><span class="en">Because</span> <span class="pt">Porque</span></div>
+                <div class="vocab-item"><span class="en">Become</span> <span class="pt">Tornar-se</span></div>
+                <div class="vocab-item"><span class="en">Bed</span> <span class="pt">Cama</span></div>
+                <div class="vocab-item"><span class="en">Before</span> <span class="pt">Antes</span></div>
+                <div class="vocab-item"><span class="en">Begin</span> <span class="pt">Começar</span></div>
+                <div class="vocab-item"><span class="en">Behalf</span> <span class="pt">Interesse/Favor</span></div>
+            </div>
+        </div>
+    </div>
+    <div id="letter-c" class="letter-section">
+            <div class="letter-title">C</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Call</span> <span class="pt">Chamar/Ligar</span></div>
+                <div class="vocab-item"><span class="en">Calm</span> <span class="pt">Calmo</span></div>
+                <div class="vocab-item"><span class="en">Camera</span> <span class="pt">Câmera</span></div>
+                <div class="vocab-item"><span class="en">Campaign</span> <span class="pt">Campanha</span></div>
+                <div class="vocab-item"><span class="en">Cancel</span> <span class="pt">Cancelar</span></div>
+                <div class="vocab-item"><span class="en">Cancer</span> <span class="pt">Câncer</span></div>
+                <div class="vocab-item"><span class="en">Candidate</span> <span class="pt">Candidato</span></div>
+                <div class="vocab-item"><span class="en">Capacity</span> <span class="pt">Capacidade</span></div>
+                <div class="vocab-item"><span class="en">Capital</span> <span class="pt">Capital</span></div>
+                <div class="vocab-item"><span class="en">Capture</span> <span class="pt">Capturar</span></div>
+                <div class="vocab-item"><span class="en">Card</span> <span class="pt">Cartão</span></div>
+                <div class="vocab-item"><span class="en">Care</span> <span class="pt">Cuidado</span></div>
+                <div class="vocab-item"><span class="en">Career</span> <span class="pt">Carreira</span></div>
+                <div class="vocab-item"><span class="en">Careful</span> <span class="pt">Cuidadoso</span></div>
+                <div class="vocab-item"><span class="en">Carpet</span> <span class="pt">Tapete</span></div>
+                <div class="vocab-item"><span class="en">Carry</span> <span class="pt">Carregar</span></div>
+                <div class="vocab-item"><span class="en">Case</span> <span class="pt">Caso</span></div>
+                <div class="vocab-item"><span class="en">Cash</span> <span class="pt">Dinheiro vivo</span></div>
+                <div class="vocab-item"><span class="en">Cast</span> <span class="pt">Elenco</span></div>
+                <div class="vocab-item"><span class="en">Catch</span> <span class="pt">Pegar/Capturar</span></div>
+                <div class="vocab-item"><span class="en">Category</span> <span class="pt">Categoria</span></div>
+                <div class="vocab-item"><span class="en">Cause</span> <span class="pt">Causa/Causar</span></div>
+                <div class="vocab-item"><span class="en">Caution</span> <span class="pt">Cautela</span></div>
+                <div class="vocab-item"><span class="en">Ceiling</span> <span class="pt">Teto</span></div>
+                <div class="vocab-item"><span class="en">Celebrate</span> <span class="pt">Celebrar</span></div>
+                <div class="vocab-item"><span class="en">Cell</span> <span class="pt">Célula</span></div>
+                <div class="vocab-item"><span class="en">Center</span> <span class="pt">Centro</span></div>
+                <div class="vocab-item"><span class="en">Century</span> <span class="pt">Século</span></div>
+                <div class="vocab-item"><span class="en">Certain</span> <span class="pt">Certo/Certeza</span></div>
+                <div class="vocab-item"><span class="en">Chain</span> <span class="pt">Corrente</span></div>
+                <div class="vocab-item"><span class="en">Chair</span> <span class="pt">Cadeira</span></div>
+                <div class="vocab-item"><span class="en">Challenge</span> <span class="pt">Desafio</span></div>
+                <div class="vocab-item"><span class="en">Champion</span> <span class="pt">Campeão</span></div>
+                <div class="vocab-item"><span class="en">Chance</span> <span class="pt">Chance/Sorte</span></div>
+                <div class="vocab-item"><span class="en">Change</span> <span class="pt">Mudar/Troco</span></div>
+                <div class="vocab-item"><span class="en">Channel</span> <span class="pt">Canal</span></div>
+                <div class="vocab-item"><span class="en">Chapter</span> <span class="pt">Capítulo</span></div>
+                <div class="vocab-item"><span class="en">Character</span> <span class="pt">Personagem</span></div>
+                <div class="vocab-item"><span class="en">Charge</span> <span class="pt">Carga/Cobrar</span></div>
+                <div class="vocab-item"><span class="en">Charity</span> <span class="pt">Caridade</span></div>
+                <div class="vocab-item"><span class="en">Chart</span> <span class="pt">Gráfico/Tabela</span></div>
+                <div class="vocab-item"><span class="en">Chase</span> <span class="pt">Perseguir</span></div>
+                <div class="vocab-item"><span class="en">Cheap</span> <span class="pt">Barato</span></div>
+                <div class="vocab-item"><span class="en">Check</span> <span class="pt">Verificar/Cheque</span></div>
+                <div class="vocab-item"><span class="en">Cheerful</span> <span class="pt">Alegre</span></div>
+                <div class="vocab-item"><span class="en">Cheese</span> <span class="pt">Queijo</span></div>
+                <div class="vocab-item"><span class="en">Chemical</span> <span class="pt">Químico</span></div>
+                <div class="vocab-item"><span class="en">Chest</span> <span class="pt">Peito/Baú</span></div>
+                <div class="vocab-item"><span class="en">Chief</span> <span class="pt">Chefe</span></div>
+                <div class="vocab-item"><span class="en">Choice</span> <span class="pt">Escolha</span></div>
+            </div>
+        </div>
+
+        <div id="letter-d" class="letter-section">
+            <div class="letter-title">D</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Daily</span> <span class="pt">Diário</span></div>
+                <div class="vocab-item"><span class="en">Damage</span> <span class="pt">Dano/Danificar</span></div>
+                <div class="vocab-item"><span class="en">Dance</span> <span class="pt">Dança/Dançar</span></div>
+                <div class="vocab-item"><span class="en">Danger</span> <span class="pt">Perigo</span></div>
+                <div class="vocab-item"><span class="en">Dangerous</span> <span class="pt">Perigoso</span></div>
+                <div class="vocab-item"><span class="en">Dare</span> <span class="pt">Ousar/Desafiar</span></div>
+                <div class="vocab-item"><span class="en">Dark</span> <span class="pt">Escuro</span></div>
+                <div class="vocab-item"><span class="en">Data</span> <span class="pt">Dados</span></div>
+                <div class="vocab-item"><span class="en">Date</span> <span class="pt">Data/Encontro</span></div>
+                <div class="vocab-item"><span class="en">Daughter</span> <span class="pt">Filha</span></div>
+                <div class="vocab-item"><span class="en">Day</span> <span class="pt">Dia</span></div>
+                <div class="vocab-item"><span class="en">Dead</span> <span class="pt">Morto</span></div>
+                <div class="vocab-item"><span class="en">Deadline</span> <span class="pt">Prazo final</span></div>
+                <div class="vocab-item"><span class="en">Deal</span> <span class="pt">Acordo/Lidar</span></div>
+                <div class="vocab-item"><span class="en">Dear</span> <span class="pt">Querido/Caro</span></div>
+                <div class="vocab-item"><span class="en">Death</span> <span class="pt">Morte</span></div>
+                <div class="vocab-item"><span class="en">Debate</span> <span class="pt">Debate</span></div>
+                <div class="vocab-item"><span class="en">Debt</span> <span class="pt">Dívida</span></div>
+                <div class="vocab-item"><span class="en">Decade</span> <span class="pt">Década</span></div>
+                <div class="vocab-item"><span class="en">Decide</span> <span class="pt">Decidir</span></div>
+                <div class="vocab-item"><span class="en">Decision</span> <span class="pt">Decisão</span></div>
+                <div class="vocab-item"><span class="en">Declare</span> <span class="pt">Declarar</span></div>
+                <div class="vocab-item"><span class="en">Decline</span> <span class="pt">Declínio/Recusar</span></div>
+                <div class="vocab-item"><span class="en">Deep</span> <span class="pt">Profundo</span></div>
+                <div class="vocab-item"><span class="en">Defeat</span> <span class="pt">Derrota/Derrotar</span></div>
+                <div class="vocab-item"><span class="en">Defend</span> <span class="pt">Defender</span></div>
+                <div class="vocab-item"><span class="en">Defense</span> <span class="pt">Defesa</span></div>
+                <div class="vocab-item"><span class="en">Define</span> <span class="pt">Definir</span></div>
+                <div class="vocab-item"><span class="en">Degree</span> <span class="pt">Grau/Diploma</span></div>
+                <div class="vocab-item"><span class="en">Delay</span> <span class="pt">Atraso/Adiar</span></div>
+                <div class="vocab-item"><span class="en">Deliberate</span> <span class="pt">Deliberado</span></div>
+                <div class="vocab-item"><span class="en">Delight</span> <span class="pt">Prazer/Delícia</span></div>
+                <div class="vocab-item"><span class="en">Deliver</span> <span class="pt">Entregar</span></div>
+                <div class="vocab-item"><span class="en">Demand</span> <span class="pt">Demanda/Exigir</span></div>
+                <div class="vocab-item"><span class="en">Deny</span> <span class="pt">Negar</span></div>
+                <div class="vocab-item"><span class="en">Depart</span> <span class="pt">Partir</span></div>
+                <div class="vocab-item"><span class="en">Department</span> <span class="pt">Departamento</span></div>
+                <div class="vocab-item"><span class="en">Depend</span> <span class="pt">Depender</span></div>
+                <div class="vocab-item"><span class="en">Depth</span> <span class="pt">Profundidade</span></div>
+                <div class="vocab-item"><span class="en">Describe</span> <span class="pt">Descrever</span></div>
+                <div class="vocab-item"><span class="en">Desert</span> <span class="pt">Deserto</span></div>
+                <div class="vocab-item"><span class="en">Deserve</span> <span class="pt">Merecer</span></div>
+                <div class="vocab-item"><span class="en">Design</span> <span class="pt">Projeto/Design</span></div>
+                <div class="vocab-item"><span class="en">Desire</span> <span class="pt">Desejo</span></div>
+                <div class="vocab-item"><span class="en">Desk</span> <span class="pt">Escrivaninha</span></div>
+                <div class="vocab-item"><span class="en">Desperate</span> <span class="pt">Desesperado</span></div>
+                <div class="vocab-item"><span class="en">Despite</span> <span class="pt">Apesar de</span></div>
+                <div class="vocab-item"><span class="en">Destroy</span> <span class="pt">Destruir</span></div>
+                <div class="vocab-item"><span class="en">Detail</span> <span class="pt">Detalhe</span></div>
+                <div class="vocab-item"><span class="en">Develop</span> <span class="pt">Desenvolver</span></div>
+            </div>
+        </div>
+        <div id="letter-e" class="letter-section">
+            <div class="letter-title">E</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Each</span> <span class="pt">Cada</span></div>
+                <div class="vocab-item"><span class="en">Eager</span> <span class="pt">Ansioso/Desejoso</span></div>
+                <div class="vocab-item"><span class="en">Ear</span> <span class="pt">Orelha/Ouvido</span></div>
+                <div class="vocab-item"><span class="en">Early</span> <span class="pt">Cedo</span></div>
+                <div class="vocab-item"><span class="en">Earn</span> <span class="pt">Ganhar (dinheiro)</span></div>
+                <div class="vocab-item"><span class="en">Earth</span> <span class="pt">Terra</span></div>
+                <div class="vocab-item"><span class="en">Easy</span> <span class="pt">Fácil</span></div>
+                <div class="vocab-item"><span class="en">Eat</span> <span class="pt">Comer</span></div>
+                <div class="vocab-item"><span class="en">Edge</span> <span class="pt">Borda/Gume</span></div>
+                <div class="vocab-item"><span class="en">Education</span> <span class="pt">Educação</span></div>
+                <div class="vocab-item"><span class="en">Effect</span> <span class="pt">Efeito</span></div>
+                <div class="vocab-item"><span class="en">Effort</span> <span class="pt">Esforço</span></div>
+                <div class="vocab-item"><span class="en">Egg</span> <span class="pt">Ovo</span></div>
+                <div class="vocab-item"><span class="en">Eight</span> <span class="pt">Oito</span></div>
+                <div class="vocab-item"><span class="en">Either</span> <span class="pt">Um ou outro</span></div>
+                <div class="vocab-item"><span class="en">Election</span> <span class="pt">Eleição</span></div>
+                <div class="vocab-item"><span class="en">Else</span> <span class="pt">Outro/Senão</span></div>
+                <div class="vocab-item"><span class="en">Employee</span> <span class="pt">Empregado</span></div>
+                <div class="vocab-item"><span class="en">Empty</span> <span class="pt">Vazio</span></div>
+                <div class="vocab-item"><span class="en">Engine</span> <span class="pt">Motor</span></div>
+            </div>
+        </div>
+
+        <div id="letter-f" class="letter-section">
+            <div class="letter-title">F</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Face</span> <span class="pt">Rosto/Face</span></div>
+                <div class="vocab-item"><span class="en">Fact</span> <span class="pt">Facto</span></div>
+                <div class="vocab-item"><span class="en">Factory</span> <span class="pt">Fábrica</span></div>
+                <div class="vocab-item"><span class="en">Fail</span> <span class="pt">Falhar</span></div>
+                <div class="vocab-item"><span class="en">Fair</span> <span class="pt">Justo/Feira</span></div>
+                <div class="vocab-item"><span class="en">Fall</span> <span class="pt">Cair/Outono</span></div>
+                <div class="vocab-item"><span class="en">False</span> <span class="pt">Falso</span></div>
+                <div class="vocab-item"><span class="en">Family</span> <span class="pt">Família</span></div>
+                <div class="vocab-item"><span class="en">Famous</span> <span class="pt">Famoso</span></div>
+                <div class="vocab-item"><span class="en">Far</span> <span class="pt">Longe</span></div>
+                <div class="vocab-item"><span class="en">Farm</span> <span class="pt">Fazenda</span></div>
+                <div class="vocab-item"><span class="en">Fast</span> <span class="pt">Rápido</span></div>
+                <div class="vocab-item"><span class="en">Father</span> <span class="pt">Pai</span></div>
+                <div class="vocab-item"><span class="en">Fear</span> <span class="pt">Medo</span></div>
+                <div class="vocab-item"><span class="en">Feature</span> <span class="pt">Característica</span></div>
+                <div class="vocab-item"><span class="en">Feed</span> <span class="pt">Alimentar</span></div>
+                <div class="vocab-item"><span class="en">Feel</span> <span class="pt">Sentir</span></div>
+                <div class="vocab-item"><span class="en">Few</span> <span class="pt">Poucos</span></div>
+                <div class="vocab-item"><span class="en">Field</span> <span class="pt">Campo</span></div>
+                <div class="vocab-item"><span class="en">Fight</span> <span class="pt">Lutar/Luta</span></div>
+            </div>
+        </div>
+
+        <div id="letter-g" class="letter-section">
+            <div class="letter-title">G</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Gain</span> <span class="pt">Ganhar/Ganho</span></div>
+                <div class="vocab-item"><span class="en">Game</span> <span class="pt">Jogo</span></div>
+                <div class="vocab-item"><span class="en">Gap</span> <span class="pt">Lacuna/Espaço</span></div>
+                <div class="vocab-item"><span class="en">Garden</span> <span class="pt">Jardim</span></div>
+                <div class="vocab-item"><span class="en">Gas</span> <span class="pt">Gás/Gasolina</span></div>
+                <div class="vocab-item"><span class="en">Gate</span> <span class="pt">Portão</span></div>
+                <div class="vocab-item"><span class="en">Gather</span> <span class="pt">Reunir/Colher</span></div>
+                <div class="vocab-item"><span class="en">General</span> <span class="pt">Geral</span></div>
+                <div class="vocab-item"><span class="en">Gift</span> <span class="pt">Presente/Dom</span></div>
+                <div class="vocab-item"><span class="en">Girl</span> <span class="pt">Rapariga/Menina</span></div>
+                <div class="vocab-item"><span class="en">Give</span> <span class="pt">Dar</span></div>
+                <div class="vocab-item"><span class="en">Glass</span> <span class="pt">Copo/Vidro</span></div>
+                <div class="vocab-item"><span class="en">Go</span> <span class="pt">Ir</span></div>
+                <div class="vocab-item"><span class="en">Goal</span> <span class="pt">Objetivo/Golo</span></div>
+                <div class="vocab-item"><span class="en">God</span> <span class="pt">Deus</span></div>
+                <div class="vocab-item"><span class="en">Gold</span> <span class="pt">Ouro</span></div>
+                <div class="vocab-item"><span class="en">Good</span> <span class="pt">Bom</span></div>
+                <div class="vocab-item"><span class="en">Govern</span> <span class="pt">Governar</span></div>
+                <div class="vocab-item"><span class="en">Great</span> <span class="pt">Grande/Ótimo</span></div>
+                <div class="vocab-item"><span class="en">Green</span> <span class="pt">Verde</span></div>
+            </div>
+        </div>
+
+        <div id="letter-h" class="letter-section">
+            <div class="letter-title">H</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Habit</span> <span class="pt">Hábito</span></div>
+                <div class="vocab-item"><span class="en">Hair</span> <span class="pt">Cabelo</span></div>
+                <div class="vocab-item"><span class="en">Half</span> <span class="pt">Metade</span></div>
+                <div class="vocab-item"><span class="en">Hall</span> <span class="pt">Salão/Corredor</span></div>
+                <div class="vocab-item"><span class="en">Hand</span> <span class="pt">Mão</span></div>
+                <div class="vocab-item"><span class="en">Hang</span> <span class="pt">Pendurar</span></div>
+                <div class="vocab-item"><span class="en">Happen</span> <span class="pt">Acontecer</span></div>
+                <div class="vocab-item"><span class="en">Happy</span> <span class="pt">Feliz</span></div>
+                <div class="vocab-item"><span class="en">Hard</span> <span class="pt">Duro/Difícil</span></div>
+                <div class="vocab-item"><span class="en">Harm</span> <span class="pt">Dano/Prejudicar</span></div>
+                <div class="vocab-item"><span class="en">Hat</span> <span class="pt">Chapéu</span></div>
+                <div class="vocab-item"><span class="en">Hate</span> <span class="pt">Odiar</span></div>
+                <div class="vocab-item"><span class="en">Have</span> <span class="pt">Ter</span></div>
+                <div class="vocab-item"><span class="en">Head</span> <span class="pt">Cabeça</span></div>
+                <div class="vocab-item"><span class="en">Health</span> <span class="pt">Saúde</span></div>
+                <div class="vocab-item"><span class="en">Hear</span> <span class="pt">Ouvir</span></div>
+                <div class="vocab-item"><span class="en">Heart</span> <span class="pt">Coração</span></div>
+                <div class="vocab-item"><span class="en">Heat</span> <span class="pt">Calor/Aquecer</span></div>
+                <div class="vocab-item"><span class="en">Heavy</span> <span class="pt">Pesado</span></div>
+                <div class="vocab-item"><span class="en">Help</span> <span class="pt">Ajuda/Ajudar</span></div>
+            </div>
+        </div>
+
+        <div id="letter-i" class="letter-section">
+            <div class="letter-title">I</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Ice</span> <span class="pt">Gelo</span></div>
+                <div class="vocab-item"><span class="en">Idea</span> <span class="pt">Ideia</span></div>
+                <div class="vocab-item"><span class="en">Identify</span> <span class="pt">Identificar</span></div>
+                <div class="vocab-item"><span class="en">If</span> <span class="pt">Se</span></div>
+                <div class="vocab-item"><span class="en">Ignore</span> <span class="pt">Ignorar</span></div>
+                <div class="vocab-item"><span class="en">Ill</span> <span class="pt">Doente</span></div>
+                <div class="vocab-item"><span class="en">Image</span> <span class="pt">Imagem</span></div>
+                <div class="vocab-item"><span class="en">Imagine</span> <span class="pt">Imaginar</span></div>
+                <div class="vocab-item"><span class="en">Impact</span> <span class="pt">Impacto</span></div>
+                <div class="vocab-item"><span class="en">Important</span> <span class="pt">Importante</span></div>
+                <div class="vocab-item"><span class="en">Improve</span> <span class="pt">Melhorar</span></div>
+                <div class="vocab-item"><span class="en">In</span> <span class="pt">Em/Dentro</span></div>
+                <div class="vocab-item"><span class="en">Inch</span> <span class="pt">Polegada</span></div>
+                <div class="vocab-item"><span class="en">Include</span> <span class="pt">Incluir</span></div>
+                <div class="vocab-item"><span class="en">Increase</span> <span class="pt">Aumento/Aumentar</span></div>
+                <div class="vocab-item"><span class="en">Indeed</span> <span class="pt">De facto</span></div>
+                <div class="vocab-item"><span class="en">Independent</span> <span class="pt">Independente</span></div>
+                <div class="vocab-item"><span class="en">Index</span> <span class="pt">Índice</span></div>
+                <div class="vocab-item"><span class="en">Indicate</span> <span class="pt">Indicar</span></div>
+                <div class="vocab-item"><span class="en">Individual</span> <span class="pt">Individual</span></div>
+            </div>
+        </div>
+        <div id="letter-j" class="letter-section">
+            <div class="letter-title">J</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Jack</span> <span class="pt">Macaco (ferramenta)</span></div>
+                <div class="vocab-item"><span class="en">Jail</span> <span class="pt">Cadeia/Prisão</span></div>
+                <div class="vocab-item"><span class="en">Jam</span> <span class="pt">Geleia/Congestionamento</span></div>
+                <div class="vocab-item"><span class="en">January</span> <span class="pt">Janeiro</span></div>
+                <div class="vocab-item"><span class="en">Jar</span> <span class="pt">Pote/Jarra</span></div>
+                <div class="vocab-item"><span class="en">Jaw</span> <span class="pt">Mandíbula</span></div>
+                <div class="vocab-item"><span class="en">Jealous</span> <span class="pt">Ciumado/Invejoso</span></div>
+                <div class="vocab-item"><span class="en">Jeans</span> <span class="pt">Calças de ganga</span></div>
+                <div class="vocab-item"><span class="en">Jet</span> <span class="pt">Jacto</span></div>
+                <div class="vocab-item"><span class="en">Jewel</span> <span class="pt">Joia</span></div>
+                <div class="vocab-item"><span class="en">Job</span> <span class="pt">Emprego/Trabalho</span></div>
+                <div class="vocab-item"><span class="en">Join</span> <span class="pt">Juntar-se</span></div>
+                <div class="vocab-item"><span class="en">Joint</span> <span class="pt">Articulação/Junta</span></div>
+                <div class="vocab-item"><span class="en">Joke</span> <span class="pt">Piada/Brincadeira</span></div>
+                <div class="vocab-item"><span class="en">Journal</span> <span class="pt">Diário/Jornal</span></div>
+                <div class="vocab-item"><span class="en">Journey</span> <span class="pt">Jornada/Viagem</span></div>
+                <div class="vocab-item"><span class="en">Joy</span> <span class="pt">Alegria/Gozo</span></div>
+                <div class="vocab-item"><span class="en">Judge</span> <span class="pt">Juiz/Julgar</span></div>
+                <div class="vocab-item"><span class="en">Juice</span> <span class="pt">Sumo</span></div>
+                <div class="vocab-item"><span class="en">July</span> <span class="pt">Julho</span></div>
+            </div>
+        </div>
+
+        <div id="letter-k" class="letter-section">
+            <div class="letter-title">K</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Keen</span> <span class="pt">Entusiasta/Afiado</span></div>
+                <div class="vocab-item"><span class="en">Keep</span> <span class="pt">Manter/Guardar</span></div>
+                <div class="vocab-item"><span class="en">Key</span> <span class="pt">Chave/Tecla</span></div>
+                <div class="vocab-item"><span class="en">Kick</span> <span class="pt">Chutar/Pontapé</span></div>
+                <div class="vocab-item"><span class="en">Kid</span> <span class="pt">Criança/Garoto</span></div>
+                <div class="vocab-item"><span class="en">Kill</span> <span class="pt">Matar</span></div>
+                <div class="vocab-item"><span class="en">Kind</span> <span class="pt">Bondoso/Tipo</span></div>
+                <div class="vocab-item"><span class="en">King</span> <span class="pt">Rei</span></div>
+                <div class="vocab-item"><span class="en">Kiss</span> <span class="pt">Beijo/Beijar</span></div>
+                <div class="vocab-item"><span class="en">Kitchen</span> <span class="pt">Cozinha</span></div>
+                <div class="vocab-item"><span class="en">Kite</span> <span class="pt">Papagaio de papel</span></div>
+                <div class="vocab-item"><span class="en">Knee</span> <span class="pt">Joelho</span></div>
+                <div class="vocab-item"><span class="en">Knife</span> <span class="pt">Faca</span></div>
+                <div class="vocab-item"><span class="en">Knight</span> <span class="pt">Cavaleiro</span></div>
+                <div class="vocab-item"><span class="en">Knock</span> <span class="pt">Bater (porta)</span></div>
+                <div class="vocab-item"><span class="en">Knot</span> <span class="pt">Nó</span></div>
+                <div class="vocab-item"><span class="en">Know</span> <span class="pt">Saber/Conhecer</span></div>
+                <div class="vocab-item"><span class="en">Knowledge</span> <span class="pt">Conhecimento</span></div>
+                <div class="vocab-item"><span class="en">Knuckle</span> <span class="pt">Articulação do dedo</span></div>
+                <div class="vocab-item"><span class="en">Korea</span> <span class="pt">Coreia</span></div>
+            </div>
+        </div>
+
+        <div id="letter-l" class="letter-section">
+            <div class="letter-title">L</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Label</span> <span class="pt">Rótulo/Etiqueta</span></div>
+                <div class="vocab-item"><span class="en">Labor</span> <span class="pt">Trabalho/Mão de obra</span></div>
+                <div class="vocab-item"><span class="en">Lack</span> <span class="pt">Falta/Carência</span></div>
+                <div class="vocab-item"><span class="en">Lady</span> <span class="pt">Senhora/Dama</span></div>
+                <div class="vocab-item"><span class="en">Lake</span> <span class="pt">Lago</span></div>
+                <div class="vocab-item"><span class="en">Lamp</span> <span class="pt">Lâmpada/Candeeiro</span></div>
+                <div class="vocab-item"><span class="en">Land</span> <span class="pt">Terra/Pousar</span></div>
+                <div class="vocab-item"><span class="en">Landscape</span> <span class="pt">Paisagem</span></div>
+                <div class="vocab-item"><span class="en">Language</span> <span class="pt">Língua/Idioma</span></div>
+                <div class="vocab-item"><span class="en">Large</span> <span class="pt">Grande/Largo</span></div>
+                <div class="vocab-item"><span class="en">Last</span> <span class="pt">Último/Durar</span></div>
+                <div class="vocab-item"><span class="en">Late</span> <span class="pt">Atrasado/Tarde</span></div>
+                <div class="vocab-item"><span class="en">Laugh</span> <span class="pt">Rir/Gargalhada</span></div>
+                <div class="vocab-item"><span class="en">Law</span> <span class="pt">Lei</span></div>
+                <div class="vocab-item"><span class="en">Lead</span> <span class="pt">Liderar/Chumbo</span></div>
+                <div class="vocab-item"><span class="en">Learn</span> <span class="pt">Aprender</span></div>
+                <div class="vocab-item"><span class="en">Leave</span> <span class="pt">Sair/Deixar</span></div>
+                <div class="vocab-item"><span class="en">Left</span> <span class="pt">Esquerda</span></div>
+                <div class="vocab-item"><span class="en">Leg</span> <span class="pt">Perna</span></div>
+                <div class="vocab-item"><span class="en">Level</span> <span class="pt">Nível</span></div>
+            </div>
+        </div>
+
+        <div id="letter-m" class="letter-section">
+            <div class="letter-title">M</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Machine</span> <span class="pt">Máquina</span></div>
+                <div class="vocab-item"><span class="en">Magazine</span> <span class="pt">Revista</span></div>
+                <div class="vocab-item"><span class="en">Main</span> <span class="pt">Principal</span></div>
+                <div class="vocab-item"><span class="en">Maintain</span> <span class="pt">Manter</span></div>
+                <div class="vocab-item"><span class="en">Major</span> <span class="pt">Maior/Principal</span></div>
+                <div class="vocab-item"><span class="en">Make</span> <span class="pt">Fazer/Criar</span></div>
+                <div class="vocab-item"><span class="en">Male</span> <span class="pt">Macho/Masculino</span></div>
+                <div class="vocab-item"><span class="en">Manage</span> <span class="pt">Gerir/Conseguir</span></div>
+                <div class="vocab-item"><span class="en">Manager</span> <span class="pt">Gestor/Gerente</span></div>
+                <div class="vocab-item"><span class="en">Many</span> <span class="pt">Muitos</span></div>
+                <div class="vocab-item"><span class="en">Map</span> <span class="pt">Mapa</span></div>
+                <div class="vocab-item"><span class="en">March</span> <span class="pt">Março/Marcha</span></div>
+                <div class="vocab-item"><span class="en">Mark</span> <span class="pt">Marca/Marcar</span></div>
+                <div class="vocab-item"><span class="en">Market</span> <span class="pt">Mercado</span></div>
+                <div class="vocab-item"><span class="en">Marry</span> <span class="pt">Casar</span></div>
+                <div class="vocab-item"><span class="en">Master</span> <span class="pt">Mestre/Dominar</span></div>
+                <div class="vocab-item"><span class="en">Match</span> <span class="pt">Jogo/Combinar</span></div>
+                <div class="vocab-item"><span class="en">Matter</span> <span class="pt">Assunto/Importar</span></div>
+                <div class="vocab-item"><span class="en">May</span> <span class="pt">Maio/Poder</span></div>
+                <div class="vocab-item"><span class="en">Meal</span> <span class="pt">Refeição</span></div>
+            </div>
+        </div>
+
+        <div id="letter-n" class="letter-section">
+            <div class="letter-title">N</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Name</span> <span class="pt">Nome</span></div>
+                <div class="vocab-item"><span class="en">Narrow</span> <span class="pt">Estreito</span></div>
+                <div class="vocab-item"><span class="en">Nation</span> <span class="pt">Nação</span></div>
+                <div class="vocab-item"><span class="en">Native</span> <span class="pt">Nativo</span></div>
+                <div class="vocab-item"><span class="en">Natural</span> <span class="pt">Natural</span></div>
+                <div class="vocab-item"><span class="en">Nature</span> <span class="pt">Natureza</span></div>
+                <div class="vocab-item"><span class="en">Near</span> <span class="pt">Perto</span></div>
+                <div class="vocab-item"><span class="en">Nearly</span> <span class="pt">Quase</span></div>
+                <div class="vocab-item"><span class="en">Necessary</span> <span class="pt">Necessário</span></div>
+                <div class="vocab-item"><span class="en">Neck</span> <span class="pt">Pescoço</span></div>
+                <div class="vocab-item"><span class="en">Need</span> <span class="pt">Precisar/Necessidade</span></div>
+                <div class="vocab-item"><span class="en">Neighbor</span> <span class="pt">Vizinho</span></div>
+                <div class="vocab-item"><span class="en">Neither</span> <span class="pt">Nem/Nenhum</span></div>
+                <div class="vocab-item"><span class="en">Nervous</span> <span class="pt">Nervoso</span></div>
+                <div class="vocab-item"><span class="en">Network</span> <span class="pt">Rede</span></div>
+                <div class="vocab-item"><span class="en">Never</span> <span class="pt">Nunca</span></div>
+                <div class="vocab-item"><span class="en">New</span> <span class="pt">Novo</span></div>
+                <div class="vocab-item"><span class="en">News</span> <span class="pt">Notícias</span></div>
+                <div class="vocab-item"><span class="en">Next</span> <span class="pt">Próximo</span></div>
+                <div class="vocab-item"><span class="en">Night</span> <span class="pt">Noite</span></div>
+            </div>
+        </div>
+        <div id="letter-o" class="letter-section">
+            <div class="letter-title">O</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Object</span> <span class="pt">Objeto/Objetar</span></div>
+                <div class="vocab-item"><span class="en">Observe</span> <span class="pt">Observar</span></div>
+                <div class="vocab-item"><span class="en">Obtain</span> <span class="pt">Obter</span></div>
+                <div class="vocab-item"><span class="en">Obvious</span> <span class="pt">Óbvio</span></div>
+                <div class="vocab-item"><span class="en">Occur</span> <span class="pt">Ocorrer</span></div>
+                <div class="vocab-item"><span class="en">Ocean</span> <span class="pt">Oceano</span></div>
+                <div class="vocab-item"><span class="en">Offer</span> <span class="pt">Oferecer/Oferta</span></div>
+                <div class="vocab-item"><span class="en">Office</span> <span class="pt">Escritório</span></div>
+                <div class="vocab-item"><span class="en">Often</span> <span class="pt">Frequentemente</span></div>
+                <div class="vocab-item"><span class="en">Oil</span> <span class="pt">Óleo/Azeite/Petróleo</span></div>
+                <div class="vocab-item"><span class="en">Old</span> <span class="pt">Velho</span></div>
+                <div class="vocab-item"><span class="en">Once</span> <span class="pt">Uma vez</span></div>
+                <div class="vocab-item"><span class="en">Only</span> <span class="pt">Apenas/Somente</span></div>
+                <div class="vocab-item"><span class="en">Open</span> <span class="pt">Abrir/Aberto</span></div>
+                <div class="vocab-item"><span class="en">Opinion</span> <span class="pt">Opinião</span></div>
+                <div class="vocab-item"><span class="en">Opportunity</span> <span class="pt">Oportunidade</span></div>
+                <div class="vocab-item"><span class="en">Opposite</span> <span class="pt">Oposto</span></div>
+                <div class="vocab-item"><span class="en">Option</span> <span class="pt">Opção</span></div>
+                <div class="vocab-item"><span class="en">Orange</span> <span class="pt">Laranja</span></div>
+                <div class="vocab-item"><span class="en">Order</span> <span class="pt">Ordem/Pedido</span></div>
+            </div>
+        </div>
+
+        <div id="letter-p" class="letter-section">
+            <div class="letter-title">P</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Package</span> <span class="pt">Pacote</span></div>
+                <div class="vocab-item"><span class="en">Page</span> <span class="pt">Página</span></div>
+                <div class="vocab-item"><span class="en">Pain</span> <span class="pt">Dor</span></div>
+                <div class="vocab-item"><span class="en">Paint</span> <span class="pt">Pintar/Tinta</span></div>
+                <div class="vocab-item"><span class="en">Paper</span> <span class="pt">Papel</span></div>
+                <div class="vocab-item"><span class="en">Parent</span> <span class="pt">Pai ou Mãe</span></div>
+                <div class="vocab-item"><span class="en">Part</span> <span class="pt">Parte</span></div>
+                <div class="vocab-item"><span class="en">Partner</span> <span class="pt">Parceiro/Sócio</span></div>
+                <div class="vocab-item"><span class="en">Party</span> <span class="pt">Festa/Partido</span></div>
+                <div class="vocab-item"><span class="en">Pass</span> <span class="pt">Passar</span></div>
+                <div class="vocab-item"><span class="en">Past</span> <span class="pt">Passado</span></div>
+                <div class="vocab-item"><span class="en">Patient</span> <span class="pt">Paciente</span></div>
+                <div class="vocab-item"><span class="en">Pattern</span> <span class="pt">Padrão</span></div>
+                <div class="vocab-item"><span class="en">Pay</span> <span class="pt">Pagar</span></div>
+                <div class="vocab-item"><span class="en">Peace</span> <span class="pt">Paz</span></div>
+                <div class="vocab-item"><span class="en">People</span> <span class="pt">Pessoas</span></div>
+                <div class="vocab-item"><span class="en">Perform</span> <span class="pt">Executar/Atuar</span></div>
+                <div class="vocab-item"><span class="en">Perhaps</span> <span class="pt">Talvez</span></div>
+                <div class="vocab-item"><span class="en">Period</span> <span class="pt">Período/Ponto final</span></div>
+                <div class="vocab-item"><span class="en">Purchase</span> <span class="pt">Comprar/Compra</span></div>
+            </div>
+        </div>
+
+        <div id="letter-q" class="letter-section">
+            <div class="letter-title">Q</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Quality</span> <span class="pt">Qualidade</span></div>
+                <div class="vocab-item"><span class="en">Quantity</span> <span class="pt">Quantidade</span></div>
+                <div class="vocab-item"><span class="en">Quarter</span> <span class="pt">Um quarto (1/4)</span></div>
+                <div class="vocab-item"><span class="en">Queen</span> <span class="pt">Rainha</span></div>
+                <div class="vocab-item"><span class="en">Question</span> <span class="pt">Pergunta/Questão</span></div>
+                <div class="vocab-item"><span class="en">Quick</span> <span class="pt">Rápido</span></div>
+                <div class="vocab-item"><span class="en">Quiet</span> <span class="pt">Quieto/Silencioso</span></div>
+                <div class="vocab-item"><span class="en">Quit</span> <span class="pt">Desistir/Sair</span></div>
+                <div class="vocab-item"><span class="en">Quite</span> <span class="pt">Bastante/Completamente</span></div>
+                <div class="vocab-item"><span class="en">Quote</span> <span class="pt">Citação/Citar</span></div>
+            </div>
+        </div>
+
+        <div id="letter-r" class="letter-section">
+            <div class="letter-title">R</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Race</span> <span class="pt">Corrida/Raça</span></div>
+                <div class="vocab-item"><span class="en">Rain</span> <span class="pt">Chuva</span></div>
+                <div class="vocab-item"><span class="en">Raise</span> <span class="pt">Levantar/Aumentar</span></div>
+                <div class="vocab-item"><span class="en">Range</span> <span class="pt">Alcance/Gama</span></div>
+                <div class="vocab-item"><span class="en">Rare</span> <span class="pt">Raro</span></div>
+                <div class="vocab-item"><span class="en">Rate</span> <span class="pt">Taxa/Índice</span></div>
+                <div class="vocab-item"><span class="en">Rather</span> <span class="pt">Preferencialmente</span></div>
+                <div class="vocab-item"><span class="en">Reach</span> <span class="pt">Alcançar</span></div>
+                <div class="vocab-item"><span class="en">Read</span> <span class="pt">Ler</span></div>
+                <div class="vocab-item"><span class="en">Ready</span> <span class="pt">Pronto</span></div>
+                <div class="vocab-item"><span class="en">Real</span> <span class="pt">Real/Verdadeiro</span></div>
+                <div class="vocab-item"><span class="en">Reason</span> <span class="pt">Razão/Motivo</span></div>
+                <div class="vocab-item"><span class="en">Receive</span> <span class="pt">Receber</span></div>
+                <div class="vocab-item"><span class="en">Recent</span> <span class="pt">Recente</span></div>
+                <div class="vocab-item"><span class="en">Record</span> <span class="pt">Gravar/Registro</span></div>
+                <div class="vocab-item"><span class="en">Red</span> <span class="pt">Vermelho</span></div>
+                <div class="vocab-item"><span class="en">Reduce</span> <span class="pt">Reduzir</span></div>
+                <div class="vocab-item"><span class="en">Refuse</span> <span class="pt">Recusar</span></div>
+                <div class="vocab-item"><span class="en">Region</span> <span class="pt">Região</span></div>
+                <div class="vocab-item"><span class="en">Relationship</span> <span class="pt">Relacionamento</span></div>
+            </div>
+        </div>
+
+        <div id="letter-s" class="letter-section">
+            <div class="letter-title">S</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Safe</span> <span class="pt">Seguro/Cofre</span></div>
+                <div class="vocab-item"><span class="en">Same</span> <span class="pt">Mesmo</span></div>
+                <div class="vocab-item"><span class="en">Save</span> <span class="pt">Salvar/Economizar</span></div>
+                <div class="vocab-item"><span class="en">Say</span> <span class="pt">Dizer</span></div>
+                <div class="vocab-item"><span class="en">Schedule</span> <span class="pt">Cronograma/Agenda</span></div>
+                <div class="vocab-item"><span class="en">School</span> <span class="pt">Escola</span></div>
+                <div class="vocab-item"><span class="en">Science</span> <span class="pt">Ciência</span></div>
+                <div class="vocab-item"><span class="en">Screen</span> <span class="pt">Tela</span></div>
+                <div class="vocab-item"><span class="en">Sea</span> <span class="pt">Mar</span></div>
+                <div class="vocab-item"><span class="en">Search</span> <span class="pt">Procurar/Busca</span></div>
+                <div class="vocab-item"><span class="en">Season</span> <span class="pt">Estação/Temporada</span></div>
+                <div class="vocab-item"><span class="en">Seat</span> <span class="pt">Assento/Lugar</span></div>
+                <div class="vocab-item"><span class="en">Second</span> <span class="pt">Segundo</span></div>
+                <div class="vocab-item"><span class="en">Secret</span> <span class="pt">Segredo</span></div>
+                <div class="vocab-item"><span class="en">Section</span> <span class="pt">Seção</span></div>
+                <div class="vocab-item"><span class="en">Seek</span> <span class="pt">Buscar/Procurar</span></div>
+                <div class="vocab-item"><span class="en">Seem</span> <span class="pt">Parecer</span></div>
+                <div class="vocab-item"><span class="en">Sell</span> <span class="pt">Vender</span></div>
+                <div class="vocab-item"><span class="en">Send</span> <span class="pt">Enviar</span></div>
+                <div class="vocab-item"><span class="en">Sustainable</span> <span class="pt">Sustentável</span></div>
+            </div>
+        </div>
+        <div id="letter-t" class="letter-section">
+            <div class="letter-title">T</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Table</span> <span class="pt">Mesa/Tabela</span></div>
+                <div class="vocab-item"><span class="en">Take</span> <span class="pt">Pegar/Levar</span></div>
+                <div class="vocab-item"><span class="en">Talk</span> <span class="pt">Falar/Conversar</span></div>
+                <div class="vocab-item"><span class="en">Tall</span> <span class="pt">Alto</span></div>
+                <div class="vocab-item"><span class="en">Target</span> <span class="pt">Alvo/Meta</span></div>
+                <div class="vocab-item"><span class="en">Task</span> <span class="pt">Tarefa</span></div>
+                <div class="vocab-item"><span class="en">Tax</span> <span class="pt">Imposto</span></div>
+                <div class="vocab-item"><span class="en">Teach</span> <span class="pt">Ensinar</span></div>
+                <div class="vocab-item"><span class="en">Team</span> <span class="pt">Equipe</span></div>
+                <div class="vocab-item"><span class="en">Technology</span> <span class="pt">Tecnologia</span></div>
+                <div class="vocab-item"><span class="en">Tell</span> <span class="pt">Contar/Dizer</span></div>
+                <div class="vocab-item"><span class="en">Temperature</span> <span class="pt">Temperatura</span></div>
+                <div class="vocab-item"><span class="en">Temporary</span> <span class="pt">Temporário</span></div>
+                <div class="vocab-item"><span class="en">Term</span> <span class="pt">Termo/Prazo</span></div>
+                <div class="vocab-item"><span class="en">Test</span> <span class="pt">Teste/Testar</span></div>
+                <div class="vocab-item"><span class="en">Than</span> <span class="pt">Do que (comparação)</span></div>
+                <div class="vocab-item"><span class="en">Thank</span> <span class="pt">Agradecer</span></div>
+                <div class="vocab-item"><span class="en">Thin</span> <span class="pt">Magro/Fino</span></div>
+                <div class="vocab-item"><span class="en">Thing</span> <span class="pt">Coisa</span></div>
+                <div class="vocab-item"><span class="en">Thought</span> <span class="pt">Pensamento/Pensou</span></div>
+            </div>
+        </div>
+
+        <div id="letter-u" class="letter-section">
+            <div class="letter-title">U</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Ugly</span> <span class="pt">Feio</span></div>
+                <div class="vocab-item"><span class="en">Unable</span> <span class="pt">Incapaz</span></div>
+                <div class="vocab-item"><span class="en">Uncle</span> <span class="pt">Tio</span></div>
+                <div class="vocab-item"><span class="en">Under</span> <span class="pt">Debaixo/Sob</span></div>
+                <div class="vocab-item"><span class="en">Understand</span> <span class="pt">Entender</span></div>
+                <div class="vocab-item"><span class="en">Unique</span> <span class="pt">Único</span></div>
+                <div class="vocab-item"><span class="en">Unit</span> <span class="pt">Unidade</span></div>
+                <div class="vocab-item"><span class="en">Universe</span> <span class="pt">Universo</span></div>
+                <div class="vocab-item"><span class="en">Unknown</span> <span class="pt">Desconhecido</span></div>
+                <div class="vocab-item"><span class="en">Unless</span> <span class="pt">A menos que</span></div>
+                <div class="vocab-item"><span class="en">Until</span> <span class="pt">Até</span></div>
+                <div class="vocab-item"><span class="en">Up</span> <span class="pt">Para cima</span></div>
+                <div class="vocab-item"><span class="en">Update</span> <span class="pt">Atualizar</span></div>
+                <div class="vocab-item"><span class="en">Upon</span> <span class="pt">Sobre/Em cima de</span></div>
+                <div class="vocab-item"><span class="en">Upper</span> <span class="pt">Superior</span></div>
+                <div class="vocab-item"><span class="en">Upset</span> <span class="pt">Chateado</span></div>
+                <div class="vocab-item"><span class="en">Urban</span> <span class="pt">Urbano</span></div>
+                <div class="vocab-item"><span class="en">Urgent</span> <span class="pt">Urgente</span></div>
+                <div class="vocab-item"><span class="en">Use</span> <span class="pt">Usar/Uso</span></div>
+                <div class="vocab-item"><span class="en">User</span> <span class="pt">Usuário</span></div>
+            </div>
+        </div>
+
+        <div id="letter-v" class="letter-section">
+            <div class="letter-title">V</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Vacation</span> <span class="pt">Férias</span></div>
+                <div class="vocab-item"><span class="en">Valuable</span> <span class="pt">Valioso</span></div>
+                <div class="vocab-item"><span class="en">Value</span> <span class="pt">Valor</span></div>
+                <div class="vocab-item"><span class="en">Variety</span> <span class="pt">Variedade</span></div>
+                <div class="vocab-item"><span class="en">Vast</span> <span class="pt">Vasto</span></div>
+                <div class="vocab-item"><span class="en">Vehicle</span> <span class="pt">Veículo</span></div>
+                <div class="vocab-item"><span class="en">Version</span> <span class="pt">Versão</span></div>
+                <div class="vocab-item"><span class="en">Very</span> <span class="pt">Muito</span></div>
+                <div class="vocab-item"><span class="en">Video</span> <span class="pt">Vídeo</span></div>
+                <div class="vocab-item"><span class="en">View</span> <span class="pt">Vista/Ver</span></div>
+                <div class="vocab-item"><span class="en">Village</span> <span class="pt">Vila</span></div>
+                <div class="vocab-item"><span class="en">Visit</span> <span class="pt">Visitar</span></div>
+                <div class="vocab-item"><span class="en">Voice</span> <span class="pt">Voz</span></div>
+                <div class="vocab-item"><span class="en">Volume</span> <span class="pt">Volume</span></div>
+                <div class="vocab-item"><span class="en">Vote</span> <span class="pt">Voto/Votar</span></div>
+            </div>
+        </div>
+
+        <div id="letter-w" class="letter-section">
+            <div class="letter-title">W</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">Wait</span> <span class="pt">Esperar</span></div>
+                <div class="vocab-item"><span class="en">Wake</span> <span class="pt">Acordar</span></div>
+                <div class="vocab-item"><span class="en">Walk</span> <span class="pt">Andar/Caminhar</span></div>
+                <div class="vocab-item"><span class="en">Wall</span> <span class="pt">Parede/Muro</span></div>
+                <div class="vocab-item"><span class="en">Want</span> <span class="pt">Querer</span></div>
+                <div class="vocab-item"><span class="en">War</span> <span class="pt">Guerra</span></div>
+                <div class="vocab-item"><span class="en">Warm</span> <span class="pt">Quente/Morno</span></div>
+                <div class="vocab-item"><span class="en">Warn</span> <span class="pt">Avisar/Advertir</span></div>
+                <div class="vocab-item"><span class="en">Wash</span> <span class="pt">Lavar</span></div>
+                <div class="vocab-item"><span class="en">Waste</span> <span class="pt">Desperdiçar/Lixo</span></div>
+                <div class="vocab-item"><span class="en">Watch</span> <span class="pt">Assistir/Relógio</span></div>
+                <div class="vocab-item"><span class="en">Water</span> <span class="pt">Água</span></div>
+                <div class="vocab-item"><span class="en">Way</span> <span class="pt">Caminho/Jeito</span></div>
+                <div class="vocab-item"><span class="en">Weak</span> <span class="pt">Fraco</span></div>
+                <div class="vocab-item"><span class="en">Wealth</span> <span class="pt">Riqueza</span></div>
+                <div class="vocab-item"><span class="en">Weather</span> <span class="pt">Clima/Tempo</span></div>
+                <div class="vocab-item"><span class="en">Week</span> <span class="pt">Semana</span></div>
+                <div class="vocab-item"><span class="en">Weight</span> <span class="pt">Peso</span></div>
+                <div class="vocab-item"><span class="en">Well</span> <span class="pt">Bem/Poço</span></div>
+                <div class="vocab-item"><span class="en">Win</span> <span class="pt">Vencer/Ganhar</span></div>
+            </div>
+        </div>
+
+        <div id="letter-xyz" class="letter-section">
+            <div class="letter-title">X, Y, Z</div>
+            <div class="vocab-columns">
+                <div class="vocab-item"><span class="en">X-ray</span> <span class="pt">Raio-X</span></div>
+                <div class="vocab-item"><span class="en">Year</span> <span class="pt">Ano</span></div>
+                <div class="vocab-item"><span class="en">Yellow</span> <span class="pt">Amarelo</span></div>
+                <div class="vocab-item"><span class="en">Yes</span> <span class="pt">Sim</span></div>
+                <div class="vocab-item"><span class="en">Yesterday</span> <span class="pt">Ontem</span></div>
+                <div class="vocab-item"><span class="en">Yet</span> <span class="pt">Ainda/Já</span></div>
+                <div class="vocab-item"><span class="en">Yield</span> <span class="pt">Render/Produzir</span></div>
+                <div class="vocab-item"><span class="en">Young</span> <span class="pt">Jovem</span></div>
+                <div class="vocab-item"><span class="en">Youth</span> <span class="pt">Juventude</span></div>
+                <div class="vocab-item"><span class="en">Zero</span> <span class="pt">Zero</span></div>
+                <div class="vocab-item"><span class="en">Zone</span> <span class="pt">Zona</span></div>
+                <div class="vocab-item"><span class="en">Zoo</span> <span class="pt">Zoológico</span></div>
+            </div>
+        </div>
+</section>
+
+<div style="text-align: center; margin: 60px auto; padding: 40px; background: #f0fdf4; border: 2px dashed #22c55e; border-radius: 20px; max-width: 600px;">
+    <h3 style="color: #166534; margin-bottom: 15px; font-size: 1.5rem;">🚀 Precisa de ajuda com seus estudos?</h3>
+    <p style="color: #166534; margin-bottom: 25px;">
+        Se você tiver dúvidas sobre o conteúdo ou quiser dicas personalizadas de como acelerar seu aprendizado, clique no botão abaixo e fale comigo diretamente no WhatsApp.
+    </p>
+    
+    <a href="https://wa.me/5586998087921?text=Olá!%20Estou%20lendo%20o%20Ebook%20de%207000%20palavras%20e%20gostaria%20de%20tirar%20uma%20dúvida." 
+       target="_blank" 
+       style="background: #25d366; color: white; padding: 18px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); transition: transform 0.2s;">
+        <span style="font-size: 1.4rem;">💬</span> Chamar no Suporte VIP
+    </a>
+    
+    <p style="margin-top: 20px; font-size: 0.8rem; color: #166534; opacity: 0.7;">
+        Disponível para alunos do guia 7.000 Vocabulários.
+    </p>
+</div>
+
+    </section>
+</main>
+
+</body>
+</html>
